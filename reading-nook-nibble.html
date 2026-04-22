@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Reading Nook & Nibble</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF6EF;
+      --warm-brown: #6B3F2A;
+      --caramel: #C4874C;
+      --forest: #3B5B41;
+      --blush: #E8C9A0;
+      --ink: #1E1208;
+      --sage: #8BAF8C;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    p, li { font-family: 'Lora', serif; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250, 246, 239, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196, 135, 76, 0.2);
+    }
+
+    /* HERO */
+    .hero-bg {
+      background-color: #2C1A0E;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(196,135,76,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(59,91,65,0.25) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4874c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .leaf-deco {
+      position: absolute;
+      opacity: 0.12;
+      font-size: 8rem;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* SECTION DIVIDER */
+    .wavy-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    /* BENEFIT CARD */
+    .benefit-card {
+      background: white;
+      border: 1px solid rgba(196,135,76,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(107,63,42,0.12);
+    }
+
+    /* TEAM CARD */
+    .team-card {
+      background: white;
+      border: 1px solid rgba(196,135,76,0.15);
+      transition: transform 0.3s ease;
+    }
+    .team-card:hover { transform: translateY(-4px); }
+
+    /* TESTIMONIAL */
+    .testimonial-card {
+      background: white;
+      border-left: 4px solid var(--caramel);
+      transition: box-shadow 0.3s ease;
+    }
+    .testimonial-card:hover {
+      box-shadow: 0 12px 32px rgba(107,63,42,0.1);
+    }
+
+    /* CTA BUTTON */
+    .btn-primary {
+      background: var(--caramel);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: var(--warm-brown);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(250,246,239,0.6);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(250,246,239,0.1);
+      border-color: var(--cream);
+    }
+
+    /* INPUT */
+    .form-input {
+      background: rgba(250,246,239,0.1);
+      border: 1px solid rgba(250,246,239,0.3);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .form-input::placeholder { color: rgba(250,246,239,0.5); }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--caramel);
+      background: rgba(250,246,239,0.15);
+    }
+
+    /* TAG */
+    .tag {
+      background: rgba(196,135,76,0.12);
+      color: var(--warm-brown);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* AVATAR PLACEHOLDER */
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto;
+    }
+
+    /* MISSION STRIPE */
+    .mission-stripe {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    /* STAR */
+    .star { color: yellow; }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: rgba(250,246,239,0.7);
+    }
+
+    footer a { transition: color 0.2s; }
+    footer a:hover { color: var(--caramel); }
+
+    /* DECORATIVE LINE */
+    .ornament {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--caramel);
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--caramel);
+      opacity: 0.4;
+    }
+
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--caramel);
+    }
+
+    /* BOOK SPINE DECO */
+    .spine { writing-mode: vertical-rl; text-orientation: mixed; }
+
+    /* Newsletter dark bg */
+    .cta-dark {
+      background: #1C0F07;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(196,135,76,0.2) 0%, transparent 70%);
+    }
+
+    /* NAV LINKS */
+    .nav-link {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--warm-brown);
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--caramel); }
+
+    /* MOBILE MENU */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════ -->
+<nav>
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <span style="font-size:1.5rem;">📖</span>
+      <span style="font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--warm-brown); font-weight:700;">The Reading Nook <span style="color:var(--caramel);">&</span> Nibble</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#benefits" class="nav-link">Why Us</a>
+      <a href="#about" class="nav-link">Our Story</a>
+      <a href="#team" class="nav-link">Team</a>
+      <a href="#testimonials" class="nav-link">Reviews</a>
+      <a href="#contact" class="btn-primary px-5 py-2 rounded-full text-sm">Reserve a Spot</a>
+    </div>
+    <button id="menu-toggle" class="md:hidden p-2" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="19" y2="6"/><line x1="3" y1="12" x2="19" y2="12"/><line x1="3" y1="18" x2="19" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="md:hidden px-6 pb-4 space-y-3 border-t" style="border-color:rgba(196,135,76,0.15)">
+    <a href="#benefits" class="block nav-link py-1">Why Us</a>
+    <a href="#about" class="block nav-link py-1">Our Story</a>
+    <a href="#team" class="block nav-link py-1">Team</a>
+    <a href="#testimonials" class="block nav-link py-1">Reviews</a>
+    <a href="#contact" class="block btn-primary text-center px-5 py-2 rounded-full text-sm mt-2">Reserve a Spot</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 · HERO
+═══════════════════════════════════════════ -->
+<section class="hero-bg min-h-screen flex flex-col justify-center relative overflow-hidden pt-20" id="hero">
+
+  <!-- Decorative leaves -->
+  <span class="leaf-deco" style="top:-2rem; right:-1rem; transform:rotate(20deg); color:#8BAF8C;">🌿</span>
+  <span class="leaf-deco" style="bottom:5%; left:-2rem; transform:rotate(-30deg); font-size:6rem; color:#C4874C;">☕</span>
+  <span class="leaf-deco" style="top:30%; right:5%; font-size:5rem; color:#FAF6EF;">📚</span>
+
+  <!-- Vertical book spines on left -->
+  <div class="hidden lg:flex absolute left-6 top-1/2 -translate-y-1/2 flex-col gap-2" style="opacity:0.15;">
+    <div class="spine px-2 py-6 text-xs tracking-widest rounded" style="background:#C4874C; color:white; height:80px; font-family:'DM Sans'">FICTION</div>
+    <div class="spine px-2 py-6 text-xs tracking-widest rounded" style="background:#8BAF8C; color:white; height:100px; font-family:'DM Sans'">POETRY</div>
+    <div class="spine px-2 py-6 text-xs tracking-widest rounded" style="background:#6B3F2A; color:white; height:70px; font-family:'DM Sans'">ESSAYS</div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 py-20 md:py-28 grid md:grid-cols-2 gap-14 items-center">
+    <!-- LEFT TEXT -->
+    <div>
+      <div class="section-label mb-5" style="color:rgba(196,135,76,0.85);">✦ Now Open in Manila ✦</div>
+
+      <h1 style="font-size: clamp(2.6rem, 5vw, 4rem); line-height:1.12; color:var(--cream);">
+        Where Every Page<br/>
+        <em style="color:var(--caramel);">Tastes</em> Like<br/>
+        <em>Home.</em>
+      </h1>
+
+      <p class="mt-6 text-base leading-relaxed" style="color:rgba(250,246,239,0.7); max-width:420px;">
+        A cozy café and curated bookshop rolled into one — where slow mornings, hand-picked reads, and made-from-scratch pastries make life a little more beautiful.
+      </p>
+
+      <div class="flex flex-wrap gap-4 mt-10">
+        <a href="#cta" class="btn-primary px-8 py-3 rounded-full">Grab Your Table →</a>
+        <a href="#about" class="btn-outline px-8 py-3 rounded-full">Our Story</a>
+      </div>
+
+      <div class="flex items-center gap-6 mt-12">
+        <div style="border-right:1px solid rgba(196,135,76,0.3);" class="pr-6">
+          <div style="font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--caramel);">1,200+</div>
+          <div style="font-size:0.75rem; color:rgba(250,246,239,0.5); letter-spacing:0.07em;">Curated Titles</div>
+        </div>
+        <div style="border-right:1px solid rgba(196,135,76,0.3);" class="pr-6">
+          <div style="font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--caramel);">40+</div>
+          <div style="font-size:0.75rem; color:rgba(250,246,239,0.5); letter-spacing:0.07em;">Seasonal Bites</div>
+        </div>
+        <div>
+          <div style="font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--caramel);">3</div>
+          <div style="font-size:0.75rem; color:rgba(250,246,239,0.5); letter-spacing:0.07em;">Cozy Locations</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT VISUAL -->
+    <div class="relative flex justify-center">
+      <!-- Glowing card -->
+      <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl" style="max-width:380px; width:100%; background:rgba(250,246,239,0.06); border:1px solid rgba(196,135,76,0.25); backdrop-filter:blur(6px);">
+        <div class="p-8 text-center">
+          <div style="font-size:5rem; line-height:1; margin-bottom:1rem;">☕📖</div>
+          <div style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--cream); margin-bottom:0.5rem; font-style:italic;">"A café with soul and shelves."</div>
+          <div style="font-size:0.78rem; color:var(--caramel); letter-spacing:0.1em;">— Metro Manila Lifestyle Mag</div>
+
+          <div style="height:1px; background:rgba(196,135,76,0.2); margin:1.5rem 0;"></div>
+
+          <div class="space-y-3 text-left">
+            <div class="flex items-center gap-3" style="color:rgba(250,246,239,0.8);">
+              <span style="color:var(--sage);">✓</span>
+              <span style="font-family:'DM Sans'; font-size:0.9rem;">Single-origin specialty coffee</span>
+            </div>
+            <div class="flex items-center gap-3" style="color:rgba(250,246,239,0.8);">
+              <span style="color:var(--sage);">✓</span>
+              <span style="font-family:'DM Sans'; font-size:0.9rem;">Hand-picked indie & classic titles</span>
+            </div>
+            <div class="flex items-center gap-3" style="color:rgba(250,246,239,0.8);">
+              <span style="color:var(--sage);">✓</span>
+              <span style="font-family:'DM Sans'; font-size:0.9rem;">Book-pairing pastry sets</span>
+            </div>
+            <div class="flex items-center gap-3" style="color:rgba(250,246,239,0.8);">
+              <span style="color:var(--sage);">✓</span>
+              <span style="font-family:'DM Sans'; font-size:0.9rem;">Monthly literary events</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rating ribbon -->
+        <div style="background:var(--caramel); padding:0.75rem 1.5rem; display:flex; align-items:center; justify-content:center; gap:8px;">
+          <span class="star">★★★★★</span>
+          <span style="font-family:'DM Sans'; font-size:0.8rem; color:white;">4.9 / 5 — 380+ Reviews</span>
+        </div>
+      </div>
+
+      <!-- Glow blob -->
+      <div style="position:absolute; width:340px; height:340px; background:radial-gradient(circle, rgba(196,135,76,0.18), transparent 70%); border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%); z-index:0;"></div>
+    </div>
+  </div>
+
+  <!-- Bottom wave -->
+  <div class="wavy-divider" style="color:var(--cream);">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C200,60 400,0 600,30 C800,60 1000,0 1200,30 L1200,60 L0,60 Z" fill="#FAF6EF"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 · CALL TO ACTION
+═══════════════════════════════════════════ -->
+<section class="cta-dark py-24 relative overflow-hidden" id="cta">
+
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+    <!-- LEFT -->
+    <div class="reveal">
+      <div class="section-label mb-4" style="color:var(--caramel);">✦ Limited Founding Member Offer ✦</div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem); color:var(--cream); line-height:1.15;">
+        Your First Brew<br/><em style="color:var(--caramel);">On Us.</em>
+      </h2>
+      <p class="mt-5 leading-relaxed" style="color:rgba(250,246,239,0.65); font-size:0.97rem;">
+        Become a Founding Member and get your first specialty coffee <strong style="color:var(--blush);">completely free</strong>, plus 20% off all purchases in your first month. Spots are limited — we only have 200 memberships available.
+      </p>
+
+      <div class="mt-8 rounded-2xl p-6" style="background:rgba(196,135,76,0.1); border:1px solid rgba(196,135,76,0.25);">
+        <div style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--cream); margin-bottom:1rem;">🎁 Founding Member Perks</div>
+        <ul class="space-y-2">
+          <li style="color:rgba(250,246,239,0.75); font-size:0.88rem; font-family:'DM Sans';">☕ Free welcome coffee on your first visit</li>
+          <li style="color:rgba(250,246,239,0.75); font-size:0.88rem; font-family:'DM Sans';">📚 Exclusive monthly book box subscription (first box free)</li>
+          <li style="color:rgba(250,246,239,0.75); font-size:0.88rem; font-family:'DM Sans';">🎟 Priority access to author events & readings</li>
+          <li style="color:rgba(250,246,239,0.75); font-size:0.88rem; font-family:'DM Sans';">💌 20% off all café & bookshop purchases for 30 days</li>
+        </ul>
+      </div>
+
+      <div class="mt-6 flex items-center gap-3">
+        <div class="flex -space-x-2">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs" style="background:#C4874C; color:white; border:2px solid #1C0F07;">A</div>
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs" style="background:#8BAF8C; color:white; border:2px solid #1C0F07;">M</div>
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs" style="background:#6B3F2A; color:white; border:2px solid #1C0F07;">R</div>
+        </div>
+        <span style="font-family:'DM Sans'; font-size:0.8rem; color:rgba(250,246,239,0.55);">143 people joined this week</span>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="reveal rounded-3xl p-8" style="background:rgba(250,246,239,0.05); border:1px solid rgba(196,135,76,0.2); backdrop-filter:blur(4px);">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--cream); margin-bottom:0.4rem;">Claim Your Membership</h3>
+      <p style="font-family:'DM Sans'; font-size:0.85rem; color:rgba(250,246,239,0.5); margin-bottom:1.5rem;">No credit card required. Just your love for books & coffee.</p>
+
+      <div class="space-y-4">
+        <div>
+          <label style="font-family:'DM Sans'; font-size:0.78rem; letter-spacing:0.07em; color:rgba(250,246,239,0.5); text-transform:uppercase; display:block; margin-bottom:6px;">Full Name</label>
+          <input type="text" placeholder="Maria Santos" class="form-input w-full rounded-xl px-4 py-3 text-sm" />
+        </div>
+        <div>
+          <label style="font-family:'DM Sans'; font-size:0.78rem; letter-spacing:0.07em; color:rgba(250,246,239,0.5); text-transform:uppercase; display:block; margin-bottom:6px;">Email Address</label>
+          <input type="email" placeholder="maria@email.com" class="form-input w-full rounded-xl px-4 py-3 text-sm" />
+        </div>
+        <div>
+          <label style="font-family:'DM Sans'; font-size:0.78rem; letter-spacing:0.07em; color:rgba(250,246,239,0.5); text-transform:uppercase; display:block; margin-bottom:6px;">Favourite Genre</label>
+          <select class="form-input w-full rounded-xl px-4 py-3 text-sm" style="background:rgba(250,246,239,0.08); border:1px solid rgba(250,246,239,0.25); color:rgba(250,246,239,0.6);">
+            <option class="text-black">Literary Fiction</option>
+            <option class="text-black">Mystery & Thriller</option>
+            <option class="text-black">Non-Fiction & Essays</option>
+            <option class="text-black">Fantasy & Sci-Fi</option>
+            <option class="text-black">Poetry</option>
+          </select>
+        </div>
+        <button class="btn-primary w-full py-3 rounded-xl mt-2 font-medium tracking-wide">
+          ✦ Claim My Free Coffee & Membership
+        </button>
+      </div>
+
+      <p style="font-family:'DM Sans'; font-size:0.72rem; color:rgba(250,246,239,0.3); margin-top:1rem; text-align:center;">
+        We respect your inbox. Unsubscribe anytime.
+      </p>
+    </div>
+  </div>
+
+  <div class="wavy-divider mt-16" style="color:var(--cream);">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,20 C300,50 600,0 900,30 C1050,45 1150,15 1200,20 L1200,60 L0,60 Z" fill="#FAF6EF"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 · BENEFITS
+═══════════════════════════════════════════ -->
+<section class="py-24" id="benefits" style="background:var(--cream);">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-16 reveal">
+      <div class="section-label mb-3">✦ Why You'll Love It Here ✦</div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem); color:var(--warm-brown);">More Than a Café.<br/><em>A Sanctuary.</em></h2>
+      <p class="mt-4 text-sm leading-relaxed mx-auto" style="color:#7A6050; max-width:480px;">
+        We designed every inch of The Reading Nook & Nibble around one belief: that the best moments in life happen when great food meets great stories.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Benefit 1 -->
+      <div class="benefit-card rounded-3xl p-8 reveal">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6" style="background:rgba(196,135,76,0.1);">☕</div>
+        <div class="tag inline-block px-3 py-1 rounded-full mb-3">Coffee</div>
+        <h3 style="font-size:1.25rem; color:var(--warm-brown); margin-bottom:0.6rem;">Specialty Coffee, Thoughtfully Sourced</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A6050;">
+          From Benguet single-origin pour-overs to Sagada cold brews — every cup is brewed with intention, paired with a short tasting note so you always know what you're drinking.
+        </p>
+      </div>
+
+      <!-- Benefit 2 -->
+      <div class="benefit-card rounded-3xl p-8 reveal" style="transition-delay:0.1s">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6" style="background:rgba(59,91,65,0.1);">📚</div>
+        <div class="tag inline-block px-3 py-1 rounded-full mb-3">Books</div>
+        <h3 style="font-size:1.25rem; color:var(--warm-brown); margin-bottom:0.6rem;">Curated Shelves, Not Algorithms</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A6050;">
+          Our bibliophile staff personally reads and hand-selects every title — indie gems, translated fiction, Filipino literature, and timeless classics. No bestseller lists, just good books.
+        </p>
+      </div>
+
+      <!-- Benefit 3 -->
+      <div class="benefit-card rounded-3xl p-8 reveal" style="transition-delay:0.2s">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6" style="background:rgba(232,201,160,0.3);">🥐</div>
+        <div class="tag inline-block px-3 py-1 rounded-full mb-3">Food</div>
+        <h3 style="font-size:1.25rem; color:var(--warm-brown); margin-bottom:0.6rem;">Book-Pairing Pastry Sets</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A6050;">
+          Every pastry on our menu is paired with a book recommendation — our Ube Kouign-Amann goes with <em>Noli Me Tangere</em>. Eating and reading, elevated together.
+        </p>
+      </div>
+
+      <!-- Benefit 4 -->
+      <div class="benefit-card rounded-3xl p-8 reveal">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6" style="background:rgba(196,135,76,0.1);">🎙</div>
+        <div class="tag inline-block px-3 py-1 rounded-full mb-3">Community</div>
+        <h3 style="font-size:1.25rem; color:var(--warm-brown); margin-bottom:0.6rem;">Monthly Author Nights & Readings</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A6050;">
+          We host intimate author talks, open mic readings, and book club meetings every month. Culture isn't just on the shelves — it's in the room.
+        </p>
+      </div>
+
+      <!-- Benefit 5 -->
+      <div class="benefit-card rounded-3xl p-8 reveal" style="transition-delay:0.1s">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6" style="background:rgba(59,91,65,0.1);">🌱</div>
+        <div class="tag inline-block px-3 py-1 rounded-full mb-3">Sustainability</div>
+        <h3 style="font-size:1.25rem; color:var(--warm-brown); margin-bottom:0.6rem;">Zero-Waste, Locally Rooted</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A6050;">
+          We compost, use compostable packaging, source ingredients from local farms, and partner with second-hand book programs. Good for you and the planet.
+        </p>
+      </div>
+
+      <!-- Benefit 6 -->
+      <div class="benefit-card rounded-3xl p-8 reveal" style="transition-delay:0.2s">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-6" style="background:rgba(232,201,160,0.3);">📬</div>
+        <div class="tag inline-block px-3 py-1 rounded-full mb-3">Subscription</div>
+        <h3 style="font-size:1.25rem; color:var(--warm-brown); margin-bottom:0.6rem;">Monthly Book Box Delivered</h3>
+        <p class="text-sm leading-relaxed" style="color:#7A6050;">
+          Can't visit? Our monthly book box brings the nook to you — 2 curated reads, a café treat, a handwritten note, and a bookmark. Like a letter from a bookish friend.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 · ABOUT / MISSION
+═══════════════════════════════════════════ -->
+<section class="py-24 relative overflow-hidden" id="about" style="background:#F3EDE3;">
+
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- LEFT visual -->
+      <div class="reveal relative">
+        <!-- Big decorative quote -->
+        <div style="font-family:'Playfair Display',serif; font-size:10rem; line-height:0.8; color:var(--caramel); opacity:0.12; position:absolute; top:-1rem; left:-1rem; user-select:none;">"</div>
+        <div class="rounded-3xl overflow-hidden shadow-xl relative z-10" style="background:white; padding:2.5rem; border:1px solid rgba(196,135,76,0.15);">
+          <div style="font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--warm-brown); font-style:italic; line-height:1.5; margin-bottom:1.5rem;">
+            "I spent my days writing code for the web, but I needed a physical space where people could disconnect, read, and just breathe."
+          </div>
+          <div style="font-family:'DM Sans'; font-size:0.85rem; color:var(--caramel); letter-spacing:0.05em;">— Paul Morondoz, Founder & Web Developer</div>
+
+          <div style="height:1px; background:rgba(196,135,76,0.15); margin:1.5rem 0;"></div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-2xl p-4 text-center" style="background:#FAF6EF;">
+              <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--caramel);">2022</div>
+              <div style="font-family:'DM Sans'; font-size:0.75rem; color:#7A6050; letter-spacing:0.06em; text-transform:uppercase;">Founded</div>
+            </div>
+            <div class="rounded-2xl p-4 text-center" style="background:#FAF6EF;">
+              <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--caramel);">3</div>
+              <div style="font-family:'DM Sans'; font-size:0.75rem; color:#7A6050; letter-spacing:0.06em; text-transform:uppercase;">Branches</div>
+            </div>
+            <div class="rounded-2xl p-4 text-center" style="background:#FAF6EF;">
+              <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--caramel);">8K+</div>
+              <div style="font-family:'DM Sans'; font-size:0.75rem; color:#7A6050; letter-spacing:0.06em; text-transform:uppercase;">Members</div>
+            </div>
+            <div class="rounded-2xl p-4 text-center" style="background:#FAF6EF;">
+              <div style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--caramel);">50+</div>
+              <div style="font-family:'DM Sans'; font-size:0.75rem; color:#7A6050; letter-spacing:0.06em; text-transform:uppercase;">Events/Year</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT text -->
+      <div class="reveal">
+        <div class="section-label mb-4">✦ Our Story ✦</div>
+        <h2 style="font-size:clamp(2rem,3.5vw,2.8rem); color:var(--warm-brown); line-height:1.2; margin-bottom:1.5rem;">
+          Born From Screen Fatigue<br/>and a <em style="color:var(--caramel);">Dog-Eared Paperback</em>
+        </h2>
+        <p class="text-sm leading-relaxed mb-4" style="color:#5A4030;">
+          The Reading Nook & Nibble started in 2022 when Paul Morondoz, a full-time web developer, grew tired of hopping between loud coffee chains and sterile co-working spaces. He spent his days staring at screens, but his true escape was found in the pages of a good book. He built this café to be the physical sanctuary he always searched for.
+        </p>
+        <p class="text-sm leading-relaxed mb-4" style="color:#5A4030;">
+          He opened our first 30-seat nook in Dagupan with one espresso machine, 400 of his favorite titles, and a single ube butter cake recipe. What started as a developer's weekend passion project has grown into three locations and a vibrant community of 8,000 members.
+        </p>
+        <p class="text-sm leading-relaxed" style="color:#5A4030;">
+          We exist for the slow morning reader, the burned-out tech worker, and the solitary lunch-goer who needs a book more than a phone. We exist because life is too short for bad coffee and unread shelves.
+        </p>
+
+        <div class="mt-10 space-y-4">
+          <!-- Mission -->
+          <div class="rounded-2xl p-5" style="background:white; border-left:4px solid var(--caramel);">
+            <div style="font-family:'DM Sans'; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--caramel); margin-bottom:4px;">Mission</div>
+            <p style="font-family:'Lora',serif; font-size:0.9rem; color:var(--warm-brown); font-style:italic;">To create spaces where literature and food invite people to slow down, connect, and savor life's everyday chapters.</p>
+          </div>
+          <!-- Vision -->
+          <div class="rounded-2xl p-5" style="background:white; border-left:4px solid var(--forest);">
+            <div style="font-family:'DM Sans'; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--forest); margin-bottom:4px;">Vision</div>
+            <p style="font-family:'Lora',serif; font-size:0.9rem; color:var(--warm-brown); font-style:italic;">A Philippines where every neighborhood has a beloved corner that nurtures reading culture — one cup, one book, one community at a time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5 · TEAM
+═══════════════════════════════════════════ -->
+<section class="py-24" id="team" style="background:var(--cream);">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-16 reveal">
+      <div class="section-label mb-3">✦ The People Behind the Nook ✦</div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem); color:var(--warm-brown);">Readers. Bakers. <em>Believers.</em></h2>
+      <p class="mt-4 text-sm leading-relaxed mx-auto" style="color:#7A6050; max-width:440px;">
+        Our team is a band of book-obsessed, food-passionate humans who show up every day to make the nook feel like yours.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Team 1 -->
+      <div class="team-card rounded-3xl p-6 text-center reveal">
+        <div class="avatar mb-4" style="background:#C4874C26;">💻</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--warm-brown);">Paul Morondoz</h3>
+        <div class="tag inline-block px-3 py-1 rounded-full my-2">Founder & Web Dev</div>
+        <p class="text-xs leading-relaxed" style="color:#7A6050;">Web developer turned café visionary. Paul  curates every title on our shelves and still codes our website from a corner table on weekends.</p>
+        <div style="margin-top:1rem; font-size:0.75rem; color:var(--caramel);">📚 Currently reading: <em>Strange Pictures</em></div>
+      </div>
+
+      <!-- Team 2 -->
+      <div class="team-card rounded-3xl p-6 text-center reveal" style="transition-delay:0.1s">
+        <div class="avatar mb-4" style="background:rgba(59,91,65,0.12);">☕</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--warm-brown);">Alex Maristela</h3>
+        <div class="tag inline-block px-3 py-1 rounded-full my-2">Head of Coffee</div>
+        <p class="text-xs leading-relaxed" style="color:#7A6050;">Champion barista and coffee sourcing lead. Alex travels to Benguet and Sagada twice a year to personally select our single-origin lots.</p>
+        <div style="margin-top:1rem; font-size:0.75rem; color:var(--caramel);">📚 Currently reading: <em>The Alchemist</em></div>
+      </div>
+
+      <!-- Team 3 -->
+      <div class="team-card rounded-3xl p-6 text-center reveal" style="transition-delay:0.2s">
+        <div class="avatar mb-4" style="background:rgba(232,201,160,0.3);">🥐</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--warm-brown);">Lori Quinlog</h3>
+        <div class="tag inline-block px-3 py-1 rounded-full my-2">Pastry Chef</div>
+        <p class="text-xs leading-relaxed" style="color:#7A6050;">Classically trained in Paris, creatively rooted in Filipino flavors. Lori invented our book-pairing pastry concept and changes the menu every season.</p>
+        <div style="margin-top:1rem; font-size:0.75rem; color:var(--caramel);">📚 Currently reading: <em>Like Water for Chocolate</em></div>
+      </div>
+
+      <!-- Team 4 -->
+      <div class="team-card rounded-3xl p-6 text-center reveal" style="transition-delay:0.3s">
+        <div class="avatar mb-4" style="background:rgba(139,175,140,0.2);">🎙</div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--warm-brown);">Lucky Cruz</h3>
+        <div class="tag inline-block px-3 py-1 rounded-full my-2">Community Lead</div>
+        <p class="text-xs leading-relaxed" style="color:#7A6050;">Events curator, book club host, and the reason our author nights always sell out. Dani has built a community of 8,000 readers from scratch.</p>
+        <div style="margin-top:1rem; font-size:0.75rem; color:var(--caramel);">📚 Currently reading: <em>Crying in H Mart</em></div>
+      </div>
+
+    </div>
+
+    <!-- Join team banner -->
+    <div class="mt-12 rounded-3xl p-8 text-center reveal" style="background:linear-gradient(135deg, rgba(196,135,76,0.1), rgba(59,91,65,0.08)); border:1px dashed rgba(196,135,76,0.35);">
+      <div style="font-size:2rem; margin-bottom:0.5rem;">🌱</div>
+      <h3 style="font-family:'Playfair Display',serif; color:var(--warm-brown); font-size:1.3rem; margin-bottom:0.5rem;">Want to Join the Nook?</h3>
+      <p style="font-family:'DM Sans'; font-size:0.85rem; color:#7A6050; margin-bottom:1.5rem;">We're always looking for people who love books, coffee, and people in equal measure.</p>
+      <a href="" class="btn-primary px-8 py-3 rounded-full text-sm inline-block">View Open Roles →</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6 · TESTIMONIALS + FOOTER
+═══════════════════════════════════════════ -->
+<section class="py-24" id="testimonials" style="background:#F3EDE3;">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center mb-16 reveal">
+      <div class="section-label mb-3">✦ What Our Readers Say ✦</div>
+      <h2 style="font-size:clamp(2rem,4vw,3rem); color:var(--warm-brown);">Loved by Every <em>Chapter.</em></h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card rounded-3xl p-7 reveal">
+        <div class="star mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-5" style="color:#5A4030; font-style:italic;">
+          "I used to lose focus every 10 minutes. Since discovering this place, I've finished four novels in two months. The ambient sound, the smell of coffee, and the curated shelves — it's impossible not to read here."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-medium" style="background:rgba(196,135,76,0.15); color:var(--caramel);">AQ</div>
+          <div>
+            <div style="font-family:'DM Sans'; font-size:0.85rem; font-weight:500; color:var(--warm-brown);">Angela Quizon</div>
+            <div style="font-family:'DM Sans'; font-size:0.72rem; color:#9A7A60;">Founding Member since 2022</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card rounded-3xl p-7 reveal" style="transition-delay:0.1s">
+        <div class="star mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-5" style="color:#5A4030; font-style:italic;">
+          "As a book club organizer, I've tried every venue in Dagupan. Nothing compares — the staff knows every title, the private room is perfect, and Bea's pastry trays are a whole event in themselves."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-medium" style="background:rgba(59,91,65,0.12); color:var(--forest);">RP</div>
+          <div>
+            <div style="font-family:'DM Sans'; font-size:0.85rem; font-weight:500; color:var(--warm-brown);">Ren Pascual</div>
+            <div style="font-family:'DM Sans'; font-size:0.72rem; color:#9A7A60;">Book Club Organizer</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card rounded-3xl p-7 reveal" style="transition-delay:0.2s">
+        <div class="star mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed mb-5" style="color:#5A4030; font-style:italic;">
+          "The monthly book box is a gift I give myself every month. Two books I'd never have picked myself, a café treat, and a handwritten note from the team. I look forward to it more than any subscription I've tried."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-medium" style="background:rgba(232,201,160,0.4); color:var(--warm-brown);">CL</div>
+          <div>
+            <div style="font-family:'DM Sans'; font-size:0.85rem; font-weight:500; color:var(--warm-brown);">Camille Lim</div>
+            <div style="font-family:'DM Sans'; font-size:0.72rem; color:#9A7A60;">Box Subscriber, Quezon City</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Press logos -->
+    <div class="text-center reveal">
+      <p style="font-family:'DM Sans'; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:#9A7A60; margin-bottom:1.2rem;">As Featured In</p>
+      <div class="flex flex-wrap justify-center gap-8 items-center" style="opacity:0.45;">
+        <span style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--warm-brown);">Metro Manila Mag</span>
+        <span style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--warm-brown);">Tatler Philippines</span>
+        <span style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--warm-brown);">Philippine Star</span>
+        <span style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--warm-brown);">Spot.ph</span>
+        <span style="font-family:'Playfair Display',serif; font-size:1rem; color:var(--warm-brown);">CNN Philippines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER / CONTACT
+═══════════════════════════════════════════ -->
+<footer id="contact" style="background:var(--ink);">
+  <!-- Newsletter bar -->
+  <div style="background:var(--warm-brown); padding:3rem 1.5rem;">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--cream);">Stay in the Chapter Loop 📬</h3>
+        <p style="font-family:'DM Sans'; font-size:0.85rem; color:rgba(250,246,239,0.65); margin-top:4px;">New arrivals, events, and seasonal menus — straight to your inbox.</p>
+      </div>
+      <div class="flex gap-3 w-full md:w-auto">
+        <input type="email" placeholder="your@email.com" class="form-input rounded-full px-5 py-3 text-sm flex-1 md:w-64" />
+        <button class="btn-primary px-6 py-3 rounded-full text-sm whitespace-nowrap">Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main footer content -->
+  <div class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-4 gap-10">
+
+    <!-- Brand -->
+    <div>
+      <div style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--cream); margin-bottom:0.75rem;">
+        📖 The Reading Nook <span style="color:var(--caramel);">&</span> Nibble
+      </div>
+      <p style="font-family:'DM Sans'; font-size:0.8rem; color:rgba(250,246,239,0.45); line-height:1.7;">
+        A cozy café-bookshop where every visit feels like the first chapter of something wonderful.
+      </p>
+    </div>
+
+    <!-- Visit -->
+    <div>
+      <div style="font-family:'DM Sans'; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--caramel); margin-bottom:1rem;">Visit Us</div>
+      <ul class="space-y-2" style="font-family:'DM Sans'; font-size:0.82rem; color:rgba(250,246,239,0.5); line-height:1.6;">
+        <li>📍 Arellano St., Downtown District, Dagupan City</li>
+        <li>📍 Romulo Blvd, Tarlac City</li>
+        <li>📍 BGC, Taguig</li>
+        <li style="margin-top:0.5rem;">🕐 Mon–Sun: 7am – 10pm</li>
+      </ul>
+    </div>
+
+    <!-- Links -->
+    <div>
+      <div style="font-family:'DM Sans'; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--caramel); margin-bottom:1rem;">Explore</div>
+      <ul class="space-y-2">
+        <li><a href="#" style="font-family:'DM Sans'; font-size:0.82rem; color:rgba(250,246,239,0.5);" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.5)'">Menu & Café</a></li>
+        <li><a href="#" style="font-family:'DM Sans'; font-size:0.82rem; color:rgba(250,246,239,0.5);" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.5)'">Book Shop</a></li>
+        <li><a href="#" style="font-family:'DM Sans'; font-size:0.82rem; color:rgba(250,246,239,0.5);" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.5)'">Monthly Book Box</a></li>
+        <li><a href="#" style="font-family:'DM Sans'; font-size:0.82rem; color:rgba(250,246,239,0.5);" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.5)'">Events Calendar</a></li>
+        <li><a href="#" style="font-family:'DM Sans'; font-size:0.82rem; color:rgba(250,246,239,0.5);" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.5)'">Gift Cards</a></li>
+        <li><a href="#" style="font-family:'DM Sans'; font-size:0.82rem; color:rgba(250,246,239,0.5);" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.5)'">Careers</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <div style="font-family:'DM Sans'; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--caramel); margin-bottom:1rem;">Get in Touch</div>
+      <ul class="space-y-2" style="font-family:'DM Sans'; font-size:0.82rem; color:rgba(250,246,239,0.5); line-height:1.7;">
+        <li>✉️ <a href="mailto:hello@readingnooknibble.ph" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.5)'" style="color:rgba(250,246,239,0.5)">hello@readingnooknibble.ph</a></li>
+        <li>📞 +63 917 888 1234</li>
+        <li style="margin-top:0.75rem;">For partnerships & events:</li>
+        <li><a href="mailto:partners@readingnooknibble.ph" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.5)'" style="color:rgba(250,246,239,0.5)">partners@readingnooknibble.ph</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div style="border-top:1px solid rgba(250,246,239,0.07); padding:1.25rem 1.5rem;">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <p style="font-family:'DM Sans'; font-size:0.72rem; color:rgba(250,246,239,0.25);">© 2025 The Reading Nook & Nibble. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" style="font-family:'DM Sans'; font-size:0.72rem; color:rgba(250,246,239,0.25);" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.25)'">Privacy Policy</a>
+        <a href="#" style="font-family:'DM Sans'; font-size:0.72rem; color:rgba(250,246,239,0.25);" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.25)'">Terms of Service</a>
+        <a href="#" style="font-family:'DM Sans'; font-size:0.72rem; color:rgba(250,246,239,0.25);" onmouseover="this.style.color='#C4874C'" onmouseout="this.style.color='rgba(250,246,239,0.25)'">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
